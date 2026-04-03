@@ -30,6 +30,7 @@ To fix this:
 ```
 2. Go to src > components > BeforeDashboard > index.scss and remove the import
 
+--------------------------------------------------------------------------------------------
 
 This is the official [Payload Website Template](https://github.com/payloadcms/payload/blob/main/templates/website). Use it to power websites, blogs, or portfolios from small to enterprise. This repo includes a fully-working backend, enterprise-grade admin panel, and a beautifully designed, production-ready website.
 
