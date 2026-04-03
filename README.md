@@ -1,5 +1,36 @@
 # Payload Website Template
 
+## ⚡ 04/2026 > Error "Can't find stylesheet to import" after creating new payload app
+When creating a new payload app with the following command: 
+```
+npx create-payload-app
+```
+you get following error when starting:
+```
+an't find stylesheet to import.
+  ╷
+1 │ @import 'vars';
+  │         ^^^^^^
+  ╵
+  node_modules\.pnpm\@payloadcms+ui@3.81.0_@type_14c2e8cbf80ed56dd7be1c0278fc37ac\node_modules\@payloadcms\ui\dist\scss\styles.scss 1:9  @import
+  src\components\AdminBar\index.scss 1:9
+  ....
+  ```
+
+This is caused by the '~' Webpack-style import and is not supported by Vite.
+
+To fix this:
+1. Go to src > components > AdminBar > index.scss and change it to:
+```
+.admin-bar {
+  @media (max-width: var(--breakpoint-s)) {
+    display: none;
+  }
+}
+```
+2. Go to src > components > BeforeDashboard > index.scss and remove the import
+
+
 This is the official [Payload Website Template](https://github.com/payloadcms/payload/blob/main/templates/website). Use it to power websites, blogs, or portfolios from small to enterprise. This repo includes a fully-working backend, enterprise-grade admin panel, and a beautifully designed, production-ready website.
 
 This template is right for you if you are working on:
